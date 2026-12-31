@@ -1,5 +1,21 @@
 # Changelog
 
+# [2.0.0](https://github.com/bentruyman/cli/compare/1.5.1...2.0.0) (2026-12-31)
+
+### Bug Fixes
+
+- preserve CLI arguments and enforce typed option contracts ([1f3cbad](https://github.com/bentruyman/cli/commit/1f3cbad4611f1c45a16fe07a0b419820e4fdab52))
+- publish declarations compatible with NodeNext ([f066ac5](https://github.com/bentruyman/cli/commit/f066ac50da257d52c756d3f2ea450437ac2fee5c))
+- resolve shell completions by full command context ([1dd90b0](https://github.com/bentruyman/cli/commit/1dd90b061255eca470d12b86c124ade28dfdd531))
+
+### Documentation
+
+- describe the 2.0.0 upgrade ([ba48687](https://github.com/bentruyman/cli/commit/ba48687bff9463dbde8c069bf31b8df8322f9ea5))
+
+### BREAKING CHANGES
+
+- Unexpected arguments and missing option values are now errors, and usage errors exit with status 1.
+
 ### Upgrading from 1.x
 
 - Preserve arguments, repeated options, negation, and `--` through nested commands.
