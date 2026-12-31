@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Fixes
+### Upgrading from 1.x
 
 - Preserve arguments, repeated options, negation, and `--` through nested commands.
 - Enforce missing option values, surplus operands, inherited validation, and multiple-option fallbacks and requirements. Scalar repeats now use the last value.
