@@ -76,8 +76,12 @@ function handleError(error: unknown, cmd: Command<any, any, any>): void {
   const source = error.source ?? cmd;
 
   switch (error.code) {
-    case "MISSING_ARGUMENT":
     case "MISSING_SUBCOMMAND":
+      // Naming only a command group is a request for its help, not a failure.
+      stdout(source.help());
+      return;
+
+    case "MISSING_ARGUMENT":
       stderr(source.help());
       break;
 

@@ -575,7 +575,7 @@ const GlobalOptions = {
 
 ### `run(command, argv)`
 
-Runs the command. Handles `-h`/`--help` automatically, including nested command paths and options before subcommands. Explicit help/version use stdout. Usage errors use stderr and set `process.exitCode = 1`; the process is allowed to finish naturally. `command.run()` throws errors instead, for callers that manage their own output and exit status.
+Runs the command. Handles `-h`/`--help` automatically, including nested command paths and options before subcommands. Explicit help/version use stdout, as does the help shown when a parent command is run without a subcommand. Other usage errors use stderr and set `process.exitCode = 1`; the process is allowed to finish naturally. `command.run()` throws errors instead, for callers that manage their own output and exit status.
 
 ### `command.help()`
 
