@@ -2462,7 +2462,7 @@ describe("subcommands", () => {
     });
 
     it("shows nested parent command help when subcommand missing", () => {
-      const stderrSpy = spyOn(process.stderr, "write").mockImplementation(() => true);
+      const stdoutSpy = spyOn(process.stdout, "write").mockImplementation(() => true);
 
       const leaf = command({
         name: "leaf",
@@ -2484,14 +2484,16 @@ describe("subcommands", () => {
 
       run(cli, ["nested"]);
 
-      expect(stderrSpy).toHaveBeenCalled();
-      const output = stderrSpy.mock.calls.map((c) => c[0]).join("");
+      expect(stdoutSpy).toHaveBeenCalled();
+      const output = stdoutSpy.mock.calls.map((c) => c[0]).join("");
       // Should show nested command's help, not root's help
       expect(output).toContain("Nested parent description");
       expect(output).toContain("leaf");
       expect(output).not.toContain("Root CLI description");
 
-      stderrSpy.mockRestore();
+      expect(process.exitCode).not.toBe(1);
+
+      stdoutSpy.mockRestore();
     });
 
     it("throws UnknownSubcommandError for unknown subcommand", () => {
