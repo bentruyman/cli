@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1](https://github.com/bentruyman/cli/compare/2.0.0...2.0.1) (2027-01-01)
+
+### Bug Fixes
+
+- show help without failing when a subcommand is missing ([95dbd81](https://github.com/bentruyman/cli/commit/95dbd817be350035c68870815979a2c6db672d1a))
+
 # [2.0.0](https://github.com/bentruyman/cli/compare/1.5.1...2.0.0) (2026-12-31)
 
 ### Bug Fixes
